@@ -133,7 +133,7 @@ const QueueDashboard: React.FC = () => {
 
       const val = stats.isPaused ? "resume" : "pause";
 
-      await axios.post(`http://localhost:3002/queue/${val}`);
+      await axios.post(`${BASE_URL}/queue/${val}`);
 
       setStats((prev) => ({ ...prev, isPaused: newPausedState }));
       toast({
