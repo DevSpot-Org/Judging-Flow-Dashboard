@@ -22,7 +22,7 @@ const QueueDashboard: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 
- const BASE_URL = "https://devspot-judge-agent.onrender.com";
+ const BASE_URL = process.env["BASE_URL"];
 
   const fetchData = useCallback(async () => {
     try {
