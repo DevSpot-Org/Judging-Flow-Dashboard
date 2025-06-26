@@ -1,59 +1,68 @@
-
-import React from 'react';
-import { QueueStats } from '../../types/queue';
-import { Play, Pause, Users, Clock, CheckCircle, XCircle, Activity } from 'lucide-react';
-import { Button } from '../ui/button';
-import { Card } from '../ui/card';
+import {
+  Activity,
+  CheckCircle,
+  Clock,
+  Pause,
+  Play,
+  XCircle,
+} from "lucide-react";
+import React from "react";
+import { QueueStats } from "../../types/queue";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
 
 interface QueueOverviewProps {
   stats: QueueStats;
   onConcurrencyChange: (concurrency: number) => void;
   onPauseResume: () => void;
+  handleClearJobs:() => void
 }
 
 export const QueueOverview: React.FC<QueueOverviewProps> = ({
   stats,
   onConcurrencyChange,
-  onPauseResume
+  onPauseResume,
+  handleClearJobs,
 }) => {
-  const completionPercentage = stats.total > 0 ? (stats.completed / stats.total) * 100 : 0;
+  const completionPercentage =
+    stats.total > 0 ? (stats.completed / stats.total) * 100 : 0;
 
   const statCards = [
     {
-      title: 'Total Projects',
+      title: "Total Projects",
       value: stats.total,
       icon: Activity,
-      color: 'text-blue-400',
-      bgColor: 'bg-blue-500/10'
+      color: "text-blue-400",
+      bgColor: "bg-blue-500/10",
     },
     {
-      title: 'Waiting',
+      title: "Waiting",
       value: stats.waiting,
       icon: Clock,
-      color: 'text-amber-400',
-      bgColor: 'bg-amber-500/10'
+      color: "text-amber-400",
+      bgColor: "bg-amber-500/10",
     },
     {
-      title: 'Active',
+      title: "Active",
       value: stats.active,
       icon: Play,
-      color: 'text-emerald-400',
-      bgColor: 'bg-emerald-500/10'
+      color: "text-emerald-400",
+      bgColor: "bg-emerald-500/10",
     },
     {
-      title: 'Completed',
+      title: "Completed",
       value: stats.completed,
       icon: CheckCircle,
-      color: 'text-green-400',
-      bgColor: 'bg-green-500/10'
+      color: "text-green-400",
+      bgColor: "bg-green-500/10",
     },
     {
-      title: 'Failed',
+      title: "Failed",
       value: stats.failed,
       icon: XCircle,
-      color: 'text-red-400',
-      bgColor: 'bg-red-500/10'
-    }
+      color: "text-red-400",
+      bgColor: "bg-red-500/10",
+    },
   ];
 
   return (
@@ -82,18 +91,24 @@ export const QueueOverview: React.FC<QueueOverviewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Queue Controls */}
         <Card className="bg-gray-800 border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-white mb-4">Queue Controls</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">
+            Queue Controls
+          </h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <label className="text-sm font-medium text-gray-300">Concurrency</label>
+                <label className="text-sm font-medium text-gray-300">
+                  Concurrency
+                </label>
                 <p className="text-xs text-gray-400">Max parallel judges</p>
               </div>
               <div className="flex items-center space-x-2">
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => onConcurrencyChange(Math.max(1, stats.concurrency - 1))}
+                  onClick={() =>
+                    onConcurrencyChange(Math.max(1, stats.concurrency - 1))
+                  }
                   className="h-8 w-8 p-0 border-gray-600 hover:bg-gray-700"
                 >
                   -
@@ -104,7 +119,9 @@ export const QueueOverview: React.FC<QueueOverviewProps> = ({
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => onConcurrencyChange(Math.min(10, stats.concurrency + 1))}
+                  onClick={() =>
+                    onConcurrencyChange(Math.min(10, stats.concurrency + 1))
+                  }
                   className="h-8 w-8 p-0 border-gray-600 hover:bg-gray-700"
                 >
                   +
@@ -114,41 +131,58 @@ export const QueueOverview: React.FC<QueueOverviewProps> = ({
 
             <div className="flex items-center justify-between">
               <div>
-                <label className="text-sm font-medium text-gray-300">Queue Status</label>
+                <label className="text-sm font-medium text-gray-300">
+                  Queue Status
+                </label>
                 <p className="text-xs text-gray-400">
-                  {stats.isPaused ? 'Processing paused' : 'Processing active'}
+                  {stats.isPaused ? "Processing paused" : "Processing active"}
                 </p>
               </div>
-              <Button
-                onClick={onPauseResume}
-                variant={stats.isPaused ? "default" : "secondary"}
-                size="sm"
-                className="flex items-center space-x-2"
-              >
-                {stats.isPaused ? (
-                  <>
-                    <Play className="h-4 w-4" />
-                    <span>Resume</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-4 w-4" />
-                    <span>Pause</span>
-                  </>
-                )}
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  onClick={onPauseResume}
+                  variant={stats.isPaused ? "default" : "secondary"}
+                  size="sm"
+                  className="flex items-center space-x-2"
+                >
+                  {stats.isPaused ? (
+                    <>
+                      <Play className="h-4 w-4" />
+                      <span>Resume</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="h-4 w-4" />
+                      <span>Pause</span>
+                    </>
+                  )}
+                </Button>
+                <Button
+                  disabled={stats.total <= 0}
+                  onClick={handleClearJobs}
+                  variant="secondary"
+                  size="sm"
+                  className="flex items-center space-x-2"
+                >
+                  Clear All
+                </Button>
+              </div>
             </div>
           </div>
         </Card>
 
         {/* Progress Overview */}
         <Card className="bg-gray-800 border-gray-700 p-6">
-          <h3 className="text-lg font-semibold text-white mb-4">Overall Progress</h3>
+          <h3 className="text-lg font-semibold text-white mb-4">
+            Overall Progress
+          </h3>
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-sm mb-2">
                 <span className="text-gray-300">Completion Rate</span>
-                <span className="text-white font-medium">{completionPercentage.toFixed(1)}%</span>
+                <span className="text-white font-medium">
+                  {completionPercentage.toFixed(1)}%
+                </span>
               </div>
               <div className="w-full bg-gray-700 rounded-full h-3">
                 <div
@@ -162,14 +196,20 @@ export const QueueOverview: React.FC<QueueOverviewProps> = ({
               <div>
                 <p className="text-gray-400">Success Rate</p>
                 <p className="text-white font-medium">
-                  {stats.completed + stats.failed > 0 
-                    ? Math.round((stats.completed / (stats.completed + stats.failed)) * 100)
-                    : 0}%
+                  {stats.completed + stats.failed > 0
+                    ? Math.round(
+                        (stats.completed / (stats.completed + stats.failed)) *
+                          100
+                      )
+                    : 0}
+                  %
                 </p>
               </div>
               <div>
                 <p className="text-gray-400">Queue Depth</p>
-                <p className="text-white font-medium">{stats.waiting + stats.active}</p>
+                <p className="text-white font-medium">
+                  {stats.waiting + stats.active}
+                </p>
               </div>
             </div>
           </div>

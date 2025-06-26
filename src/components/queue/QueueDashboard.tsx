@@ -127,6 +127,34 @@ const QueueDashboard: React.FC = () => {
     }
   };
 
+  const handleClearJobs = async () => {
+    try {
+      await axios.delete(`${BASE_URL}/queue/all`);
+
+      setProjects([]);
+
+      setStats((prev) => ({
+        ...prev,
+        total: 0,
+        waiting: 0,
+        active: 0,
+        completed: 0,
+        failed: 0,
+      }));
+
+      toast({
+        title: "Cleared Jobs",
+        description: `Cleared all Jobs`,
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to clear jobs",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handlePauseResume = async () => {
     try {
       const newPausedState = !stats.isPaused;
@@ -153,8 +181,9 @@ const QueueDashboard: React.FC = () => {
 
   const filteredProjects = projects
     // Remove duplicates based on projectId
-    .filter((project, index, self) => 
-      index === self.findIndex(p => p.projectId === project.projectId)
+    .filter(
+      (project, index, self) =>
+        index === self.findIndex((p) => p.projectId === project.projectId)
     )
     // Apply tab and search filters
     .filter((project) => {
@@ -169,7 +198,9 @@ const QueueDashboard: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-emerald-500 mb-8"></div>
-        <p className="text-emerald-500 text-lg">The server is currently starting up, please wait for a few minutes...</p>
+        <p className="text-emerald-500 text-lg">
+          The server is currently starting up, please wait for a few minutes...
+        </p>
       </div>
     );
   }
@@ -190,6 +221,7 @@ const QueueDashboard: React.FC = () => {
           stats={stats}
           onConcurrencyChange={handleConcurrencyChange}
           onPauseResume={handlePauseResume}
+          handleClearJobs={handleClearJobs}
         />
 
         <div className="mt-8">
