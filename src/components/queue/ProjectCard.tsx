@@ -81,7 +81,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {getStatusIcon()}
               <div className="flex-1">
                 <h3 className="text-lg font-semibold text-white truncate">
-                  {project.projectName}
+                 {project.projectId} - {project.projectName}
                 </h3>
                 <div className="flex items-center space-x-4 mt-1">
                   <Badge
