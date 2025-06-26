@@ -22,7 +22,7 @@ const QueueDashboard: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 
- const BASE_URL = "https://devspot-judge-agent.onrender.com";
+  const BASE_URL = "https://devspot-judge-agent.onrender.com";
 
   const fetchData = useCallback(async () => {
     try {
@@ -167,8 +167,9 @@ const QueueDashboard: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-emerald-500"></div>
+      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-emerald-500 mb-8"></div>
+        <p className="text-emerald-500 text-lg">The server is currently starting up, please wait for a few minutes...</p>
       </div>
     );
   }
